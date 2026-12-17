@@ -44,8 +44,10 @@ def _child(args) -> int:
 
     messages: list[str] = []
 
+    from dnf_gui.ui.window import KNOWN_UPSTREAM_MESSAGES
+
     def handler(kind, _context, text):
-        if kind != QtMsgType.QtDebugMsg:
+        if kind != QtMsgType.QtDebugMsg and text not in KNOWN_UPSTREAM_MESSAGES:
             messages.append(text)
     qInstallMessageHandler(handler)
 

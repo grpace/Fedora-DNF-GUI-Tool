@@ -50,6 +50,21 @@ def test_every_page_loads_without_qml_warnings(ui):
     assert problems() == []
 
 
+def test_the_skipped_upstream_warning_cannot_be_the_apps():
+    """The one message the checks skip (window.KNOWN_UPSTREAM_MESSAGES) is
+    about installing an event filter across threads. The app installs no
+    event filters, so that text can only come from KDE's libraries; if the
+    app ever needs one, this fails and the skip has to be narrowed."""
+    from pathlib import Path
+
+    import dnf_gui
+    from dnf_gui.ui.window import KNOWN_UPSTREAM_MESSAGES
+    assert all("installEventFilter" in text for text in KNOWN_UPSTREAM_MESSAGES)
+    users = [str(path) for path in Path(dnf_gui.__file__).parent.rglob("*.py")
+             if ".installEventFilter(" in path.read_text()]
+    assert users == []
+
+
 def test_update_rows_and_details_column(ui):
     controller, window, problems = ui
     pkg = Package("firefox", "146.0.1", "1.fc45", "x86_64", "updates",

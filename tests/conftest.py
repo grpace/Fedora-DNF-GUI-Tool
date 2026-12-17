@@ -258,7 +258,7 @@ def ui():
     messages: list[str] = []
 
     def handler(kind, _context, text):
-        if kind != QtMsgType.QtDebugMsg:
+        if kind != QtMsgType.QtDebugMsg and text not in ui_window.KNOWN_UPSTREAM_MESSAGES:
             messages.append(text)
     previous = qInstallMessageHandler(handler)
     controller = new_controller()

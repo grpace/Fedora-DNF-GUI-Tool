@@ -1,4 +1,4 @@
-"""The version lives in five places and they must agree (AGENTS.md): miss
+"""The version lives in five places and they must agree: miss
 ``src/dnf_gui/__init__.py`` and installed copies keep offering the same
 update forever, because the self-updater compares against it."""
 
